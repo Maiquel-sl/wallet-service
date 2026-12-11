@@ -12,7 +12,10 @@ spring:
     stream:
       kafka:
         binder:
-          brokers: ${KAFKA_BROKERS:localhost:9092}
+          brokers: ${SPRING_CLOUD_STREAM_KAFKA_BINDER_BROKERS:localhost:9092}
+          configuration:
+            spring.json.use.type.headers: false
+            spring.json.trusted.packages: "*"
       bindings:
         walletLinkCardProducer-out-0:
           destination: wallet-link-card-requests
@@ -24,6 +27,8 @@ spring:
           destination: wallet-link-card-results
           group: wallet-service-group
           content-type: application/json
+          consumer:
+            use-native-decoding: false
 
 resilience4j:
   circuitbreaker:
